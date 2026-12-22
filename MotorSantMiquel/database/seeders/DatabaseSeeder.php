@@ -29,6 +29,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CasetaSeeder::class,
             CultivoSeeder::class,
+            PlanHidrologicoSeeder::class,
+            ParcelaSeeder::class,
         ]);
     }
 }
