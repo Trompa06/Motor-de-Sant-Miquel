@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('parcelas', function (Blueprint $table) {
             $table->id();
+            $table->string('ref_catastral')->unique();
+            $table->enum('fase', ['planton', 'adulto']);
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
+            $table->foreignId('caseta_id')->constrained()->onDelete('restrict');
+            $table->foreignId('cultivo_id')->constrained()->onDelete('restrict');
+            $table->foreignId('plan_id')->nullable()->constrained('planes_hidrologicos')->onDelete('restrict');
+            $table->integer('riegos_manual_sem')->nullable();
+            $table->integer('dosis_pct')->default(100);
+            $table->boolean('pausada')->default(false);
+            $table->boolean('pausada_regaor')->default(false);
             $table->timestamps();
         });
     }
