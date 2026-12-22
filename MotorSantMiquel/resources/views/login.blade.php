@@ -1,31 +1,34 @@
 @extends('layouts.app')
 
-@section('titulo', 'Iniciar sesion')
+@section('titulo', 'Iniciar sesión')
 
 @section('content')
-    <div class="tarjeta login">
-        <h1>Motor de Sant Miquel</h1>
+    <div class="acceso">
+        <main>
+            <img class="logo" src="{{ asset('images/logo.png') }}" alt="Motor de San Miquel">
+            <h1>Acceso de regantes</h1>
 
-        <form action="{{ route('login.authenticate') }}" method="post">
-            @csrf
+            <form action="{{ route('login.authenticate') }}" method="post">
+                @csrf
 
-            <label for="username">Usuario</label>
-            <input type="text" name="username" id="username" value="{{ old('username') }}" required>
-            @error('username')
-                <div class="error">{{ $message  }}</div>
-            @enderror
+                <label for="username">Usuario
+                    <input type="text" id="username" name="username" value="{{ old('username') }}" placeholder="usuario" autocomplete="username" required>
+                </label>
+                @error('username')
+                    <div class="error">{{ $message }}</div>
+                @enderror
 
-            <label for="password">Contraseña</label>
-            <input type="password" name="password" id="password" required>
-            @error('password')
-                <div class="error">{{ $message  }}</div>
-            @enderror
+                <label for="password">Contraseña
+                    <input type="password" id="password" name="password" placeholder="contraseña" autocomplete="current-password" required>
+                </label>
+                @error('password')
+                    <div class="error">{{ $message }}</div>
+                @enderror
 
-            <label class="recordar">
-                <input type="checkbox" name="remember" value="1"> Recordarme
-            </label>
+                <button type="submit" class="boton">Iniciar sesion</button>
+            </form>
+        </main>
 
-            <button type="submit">Entrar</button>
-        </form>
+        <footer>Comunidad de Regantes Motor de San Miquel Corbera</footer>
     </div>
 @endsection
