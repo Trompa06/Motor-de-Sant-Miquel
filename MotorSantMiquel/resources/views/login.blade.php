@@ -12,13 +12,13 @@
             <label for="username">Usuario</label>
             <input type="text" name="username" id="username" value="{{ old('username') }}" required>
             @error('username')
-                <div class="error">{{ $menssage }}</div>
+                <div class="error">{{ $message  }}</div>
             @enderror
 
             <label for="password">Contraseña</label>
             <input type="password" name="password" id="password" required>
             @error('password')
-                <div class="error">{{ $menssage }}</div>
+                <div class="error">{{ $message  }}</div>
             @enderror
 
             <label class="recordar">

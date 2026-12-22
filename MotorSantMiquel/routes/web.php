@@ -9,4 +9,4 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/', function () {
     return view('inicio');
-})->middleware('auth')->name('inicio');;
+})->middleware('auth')->name('inicio');
