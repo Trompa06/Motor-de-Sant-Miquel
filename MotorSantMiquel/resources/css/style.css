@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #F9F9F6;
+    color: #1E252B;
+}
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: #0D3B66;
+    color: white;
+}
+
+.cabecera a { color: white; }
+.cabecera form { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+
+.contenedor { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+.tarjeta {
+    background: white;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.login { max-width: 380px; margin: 4rem auto; }
+
+label { display: block; margin: 1rem 0 0.3rem; }
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #999;
+    border-radius: 6px;
+}
+
+button {
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #A86A3D;
+    color: white;
+    cursor: pointer;
+}
+
+.login button { width: 100%; margin-top: 1rem; }
+
+.error { color: #B91C1C; margin-top: 0.3rem; }
+
+.alerta-exito {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    background: #2D6A4F;
+    color: white;
+}
