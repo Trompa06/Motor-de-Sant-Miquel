@@ -3,13 +3,17 @@
 @section('titulo', 'Inicio')
 
 @section('content')
-    <div class="tarjeta">
-        <h1>Hola, {{ auth()->user()->name }}</h1>
-
+    <main class="contenido">
         @can('administrar')
-            <p>Has entrado como <strong>regaor</strong></p>
+            <h1>Panel del regaor</h1>
         @else
-            <p>Has entrado como <strong>agricultor</strong>.</p>
+            <h1>Mi riego</h1>
         @endcan
-    </div>
+
+        @if (session('success'))
+            <p class="aviso-exito">{{ session('success') }}</p>
+        @endif
+
+        <div class="tarjeta">Hola, {{ auth()->user()->name }}.</div>
+    </main>
 @endsection
